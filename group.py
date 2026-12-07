@@ -4,7 +4,7 @@
 
 
 """An example of how to represent a group of acquaintances in Python."""
-
+import json 
 my_group = {
     "people": {
         "Jill": {
@@ -50,6 +50,28 @@ my_group = {
 }
 
 print(my_group)
+
+
+# Save the group data to a JSON file
+with open("group.json", "w") as file:
+    json.dump(my_group, file, indent=4)
+
+print("Group data saved successfully!")
+
+
+# Read the data from the JSON file
+with open("group.json", "r") as file:
+    loaded_group = json.load(file)
+
+print("Group data loaded successfully!")
+
+
+# Check whether the loaded data is identical
+if loaded_group == my_group:
+    print("The loaded data is identical to the original!")
+else:
+    print("The loaded data is different!")
+
 
 
 
